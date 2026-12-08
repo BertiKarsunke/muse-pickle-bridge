@@ -42,7 +42,21 @@ muse-pickle-bridge/
 
 This repo includes a Muse skill (`skills/muse_pickle_bridge/`).
 
-- One-shot install: paste the prompt in `prompts/INSTALL.md` to Muse as-is. The skill install and the Drive link happen in one go.
+### One-shot install
+
+Paste the prompt below to Muse as-is. The skill install and the Drive link happen in one go. (The full text is also in `prompts/INSTALL.md`.)
+
+```
+Install this repo's skill and link Google Drive in one go.
+Repo: BertiKarsunke/muse-pickle-bridge (branch: main)
+
+1. Fetch skills/muse_pickle_bridge/SKILL.md and skills/muse_pickle_bridge/skill.yaml from GitHub and install them to ~/workspace/custom-skills/muse_pickle_bridge/.
+2. Read the installed skill and follow its "Link the Drive folder first" section: search the connected Google Drive for the folder named 'ai어시스턴트'.
+3. Check the folder holds AGENTS.md, the 할일 sheet (시트1 and 메시지 tabs) and the 결과 folder, and show me the links you found.
+4. If several folders share the name, ask me instead of guessing. If the folder does not exist, build it from the repo templates (AGENTS.md, sheets/todo.csv, sheets/messages.csv).
+5. When done, summarize the installed skill location and the linked Drive links.
+```
+
 - Install: copy the `skills/muse_pickle_bridge/` folder under `~/workspace/custom-skills/`. Or ask Muse: "install this repo's skill".
 - After installation, the skill applies automatically on calls like "check the todo list".
 - On the first "check the todo list" after installation, the skill finds the `ai어시스턴트` folder in the connected Google Drive and links it automatically. There is no need to paste IDs by hand. If several folders share the name, the skill asks the user which one is right.
