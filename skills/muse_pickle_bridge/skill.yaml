@@ -1,0 +1,5 @@
+name: "muse_pickle_bridge"
+title: "Muse-Pickle Bridge: Two-Assistant Collaboration via Google Drive"
+description: "Use when Muse and Pickle collaborate on the user's tasks through a shared Google Drive todo sheet and message tab: check waiting rows, hand off sequential work, merge parallel results, and report Pickle's changes to the user."
+category: "Work and knowledge"
+include_in_prompt: true

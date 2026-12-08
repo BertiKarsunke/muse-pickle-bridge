@@ -18,6 +18,8 @@ muse-pickle-bridge/
 ├── prompts/
 │   ├── MUSE.md         # Muse에게 등록할 프롬프트
 │   └── PICKLE.md       # 피클에게 등록할 프롬프트
+├── skills/
+│   └── muse_pickle_bridge/  # Muse 스킬 (SKILL.md + skill.yaml)
 └── sheets/
     ├── 시트1.csv        # 할일 시트 템플릿 (헤더 행)
     └── 메시지.csv       # 메시지 탭 템플릿 (헤더 행)
@@ -31,6 +33,14 @@ muse-pickle-bridge/
 4. 병렬 작업(사용자 표시 행만): 각자 `-Muse` / `-피클` 파일에 쓰고, 둘 다 `완료`되면 Muse가 `-정리` 합본을 만든다.
 5. 서로 요청·알림은 메시지 탭에 남긴다. 피클 작업이 끝나거나 Muse 메시지가 `처리완료`가 되면 Muse가 사용자에게 바로 알린다.
 6. 결제·주문/예약 확정·가입/탈퇴·명의 발신·파일 삭제·공유 변경은 승인 없이 하지 않는다. 준비까지만 하고 `승인대기`로 바꾼다.
+
+## 스킬로 설치하기
+
+이 repo는 Muse 스킬을 포함합니다 (`skills/muse_pickle_bridge/`).
+
+- 설치: `skills/muse_pickle_bridge/` 폴더를 `~/workspace/custom-skills/` 아래에 복사합니다. Muse에게 "이 repo의 스킬을 설치해줘"라고 하면 됩니다.
+- 설치 후에는 "할일 확인" 같은 호출에서 이 스킬이 자동으로 적용됩니다.
+- 스킬 안에는 실제 Drive ID가 없습니다. `README.md`의 설정값 표에서 `<...>`를 자신의 ID로 바꾸세요.
 
 ## 빠른 시작 (새로 설치하는 경우)
 
