@@ -20,7 +20,8 @@ muse-pickle-bridge/
 ├── AGENTS.md           # Collaboration rules (same as the AGENTS.md in Drive, edited by the user)
 ├── prompts/
 │   ├── MUSE.md         # Prompt to register for Muse
-│   └── PICKLE.md       # Prompt to register for Pickle
+│   ├── PICKLE.md       # Prompt to register for Pickle
+│   └── INSTALL.md      # One-shot install (skill install + Drive link prompt)
 ├── skills/
 │   └── muse_pickle_bridge/  # Muse skill (SKILL.md + skill.yaml)
 └── sheets/
@@ -41,6 +42,7 @@ muse-pickle-bridge/
 
 This repo includes a Muse skill (`skills/muse_pickle_bridge/`).
 
+- One-shot install: paste the prompt in `prompts/INSTALL.md` to Muse as-is. The skill install and the Drive link happen in one go.
 - Install: copy the `skills/muse_pickle_bridge/` folder under `~/workspace/custom-skills/`. Or ask Muse: "install this repo's skill".
 - After installation, the skill applies automatically on calls like "check the todo list".
 - On the first "check the todo list" after installation, the skill finds the `ai어시스턴트` folder in the connected Google Drive and links it automatically. There is no need to paste IDs by hand. If several folders share the name, the skill asks the user which one is right.

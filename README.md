@@ -19,7 +19,8 @@ muse-pickle-bridge/
 ├── AGENTS.md           # 협업 규칙 원본 (Drive의 AGENTS.md와 동일 — 사용자가 수정)
 ├── prompts/
 │   ├── MUSE.md         # Muse에게 등록할 프롬프트
-│   └── PICKLE.md       # 피클에게 등록할 프롬프트
+│   ├── PICKLE.md       # 피클에게 등록할 프롬프트
+│   └── INSTALL.md      # 한 번에 설치하기 (스킬 설치 + Drive 연동 프롬프트)
 ├── skills/
 │   └── muse_pickle_bridge/  # Muse 스킬 (SKILL.md + skill.yaml)
 └── sheets/
@@ -40,6 +41,7 @@ muse-pickle-bridge/
 
 이 repo는 Muse 스킬을 포함합니다 (`skills/muse_pickle_bridge/`).
 
+- 한 번에 설치하기: `prompts/INSTALL.md`의 프롬프트를 Muse에게 그대로 붙여넣으세요. 스킬 설치부터 Drive 연동까지 한 번에 진행합니다.
 - 설치: `skills/muse_pickle_bridge/` 폴더를 `~/workspace/custom-skills/` 아래에 복사합니다. Muse에게 "이 repo의 스킬을 설치해줘"라고 하면 됩니다.
 - 설치 후에는 "할일 확인" 같은 호출에서 이 스킬이 자동으로 적용됩니다.
 - 설치 후 처음 "할일 확인"을 부르면, 스킬이 연결된 Google Drive에서 `ai어시스턴트` 폴더를 찾아 링크를 자동으로 연동한다. ID를 직접 붙여넣을 필요가 없다. 이름이 같은 폴더가 여러 개면 스킬이 사용자에게 물어본다.
