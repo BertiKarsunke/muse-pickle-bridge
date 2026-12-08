@@ -4,7 +4,7 @@
 
 ## 공유 채널
 
-아래 링크의 `<...>` 부분을 자신의 Drive ID로 바꾸세요.
+아래 링크의 `<...>` 부분을 자신의 Drive ID로 바꾸거나, 연결된 Google Drive에서 `ai어시스턴트` 폴더를 검색해 찾은 링크를 쓴다. 이름이 같은 폴더가 여러 개면 사용자에게 물어본다.
 
 - Drive 폴더 `ai어시스턴트`: https://drive.google.com/drive/folders/<DRIVE_FOLDER_ID>
 - 규칙 `AGENTS.md`: https://drive.google.com/file/d/<AGENTS_FILE_ID>/view — 읽기만 한다. 사용자가 수정한다.

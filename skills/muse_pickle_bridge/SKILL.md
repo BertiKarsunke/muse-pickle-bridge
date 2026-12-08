@@ -4,7 +4,19 @@
 
 - Find the rules, the prompts for both assistants and the sheet templates in the repo at https://github.com/BertiKarsunke/muse-pickle-bridge. Read the repo `AGENTS.md` before you start. The rules file is the authority. The user edits it. You only read it.
 
-- Use the Drive links from the repo README and replace each placeholder with the user's real Drive ID before you use it.
+- Link the Drive folder before you use it. Search the user's connected Google Drive for the folder named `ai어시스턴트` and use the `AGENTS.md`, `할일` sheet and `결과` folder you find inside it. The repo keeps placeholders instead of real links so it can stay public.
+
+## Link the Drive folder first
+
+- Search the connected Google Drive for the folder named `ai어시스턴트` on your first run, or whenever the links are still placeholders.
+
+- Open the folder and check it holds `AGENTS.md`, the `할일` spreadsheet and the `결과` folder. Read `AGENTS.md` to confirm it holds the collaboration rules.
+
+- Use the links you found for the rest of the run. Remember the links you found so the next run reuses them instead of searching again.
+
+- When the folder does not exist yet, build it from the repo templates. Copy `AGENTS.md`, create the `할일` sheet from `sheets/시트1.csv` and `sheets/메시지.csv`, and create the `결과` folder. Then use the new links.
+
+- When several folders or sheets share a name, ask the user which one is right instead of guessing.
 
 ## Check the shared board
 
