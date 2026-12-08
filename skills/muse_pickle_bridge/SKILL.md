@@ -14,7 +14,7 @@
 
 - Use the links you found for the rest of the run. Remember the links you found so the next run reuses them instead of searching again.
 
-- When the folder does not exist yet, build it from the repo templates. Copy `AGENTS.md`, create the `할일` sheet from `sheets/시트1.csv` and `sheets/메시지.csv`, and create the `결과` folder. Then use the new links.
+- When the folder does not exist yet, build it from the repo templates. Copy `AGENTS.md`, create the `할일` sheet from `sheets/todo.csv` and `sheets/messages.csv`, and create the `결과` folder. Then use the new links.
 
 - When several folders or sheets share a name, ask the user which one is right instead of guessing.
 

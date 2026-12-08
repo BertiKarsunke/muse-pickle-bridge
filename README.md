@@ -1,5 +1,7 @@
 # muse-pickle-bridge
 
+English version: [README_EN.md](README_EN.md)
+
 Muse와 피클, 두 AI 어시스턴트가 Google Drive를 통해 할일을 주고받는 연동 키트입니다.
 
 ## 이게 뭐야
@@ -21,8 +23,8 @@ muse-pickle-bridge/
 ├── skills/
 │   └── muse_pickle_bridge/  # Muse 스킬 (SKILL.md + skill.yaml)
 └── sheets/
-    ├── 시트1.csv        # 할일 시트 템플릿 (헤더 행)
-    └── 메시지.csv       # 메시지 탭 템플릿 (헤더 행)
+    ├── todo.csv        # 할일 시트 템플릿 (헤더 행)
+    └── messages.csv    # 메시지 탭 템플릿 (헤더 행)
 ```
 
 ## 동작 방식
