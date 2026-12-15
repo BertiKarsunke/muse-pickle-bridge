@@ -1,38 +1,33 @@
-# 한 번에 설치하기 (One-shot install)
+# 한 번에 설치·업데이트하기
 
-아래 프롬프트를 Muse에게 그대로 붙여넣으면 스킬 설치부터 Drive 연동까지 한 번에 진행됩니다.
-Paste the prompt below to Muse as-is, and the skill install plus the Drive link happen in one go.
+아래 프롬프트 전체를 Muse·피클·Dots 중 설치할 환경에 붙여 넣습니다. 기존 사용자는 같은 프롬프트로 업데이트합니다. 저장소의 기본 브랜치는 `main`이며 별도 버전을 지정하지 않으면 설치 시작 시 그 브랜치의 최신 커밋을 확인해 사용합니다.
 
-## 전제 조건 (Prerequisites)
+```text
+아래 GitHub 저장소의 Google Drive 협업 스킬을 이 환경에 설치해줘.
+이미 설치되어 있으면 기존 설정을 보존하며 업데이트해줘.
 
-- 이 repo에 접근할 수 있어야 합니다. 공개 repo이거나, Muse의 GitHub App에 이 repo 접근 권한이 있는 경우입니다.
-- Google Drive가 Muse에 연결되어 있어야 합니다.
+저장소: https://github.com/BertiKarsunke/muse-pickle-bridge
+설치 안내: https://github.com/BertiKarsunke/muse-pickle-bridge/blob/main/prompts/INSTALL.md
+기본 브랜치: main
 
-## 한국어 프롬프트
-
-```
-이 repo의 스킬을 설치하고 Drive 연동까지 한 번에 해줘.
-Repo: BertiKarsunke/muse-pickle-bridge (branch: main)
-
-1. GitHub에서 skills/muse_pickle_bridge/SKILL.md와 skills/muse_pickle_bridge/skill.yaml을 가져와 ~/workspace/custom-skills/muse_pickle_bridge/에 설치해줘.
-2. 설치한 스킬을 읽고, 스킬의 "Link the Drive folder first" 절차대로 연결된 Google Drive에서 'ai어시스턴트' 폴더를 이름으로 검색해줘.
-3. 폴더 안에 AGENTS.md, 할일 시트(시트1·메시지 탭), 결과 폴더가 있는지 확인하고, 찾은 링크를 알려줘.
-4. 이름이 같은 폴더가 여러 개면 추측하지 말고 나에게 물어봐. 폴더가 없으면 repo 템플릿(AGENTS.md, sheets/todo.csv, sheets/messages.csv)으로 새로 만들어줘.
-5. 끝나면 설치된 스킬 위치와 연동된 Drive 링크를 정리해서 알려줘.
-```
-
-## English prompt
-
-```
-Install this repo's skill and link Google Drive in one go.
-Repo: BertiKarsunke/muse-pickle-bridge (branch: main)
-
-1. Fetch skills/muse_pickle_bridge/SKILL.md and skills/muse_pickle_bridge/skill.yaml from GitHub and install them to ~/workspace/custom-skills/muse_pickle_bridge/.
-2. Read the installed skill and follow its "Link the Drive folder first" section: search the connected Google Drive for the folder named 'ai어시스턴트'.
-3. Check the folder holds AGENTS.md, the 할일 sheet (시트1 and 메시지 tabs) and the 결과 folder, and show me the links you found.
-4. If several folders share the name, ask me instead of guessing. If the folder does not exist, build it from the repo templates (AGENTS.md, sheets/todo.csv, sheets/messages.csv).
-5. When done, summarize the installed skill location and the linked Drive links.
+1. 내가 별도 커밋이나 첨부 배포본을 지정하지 않았다면 main의 최신 커밋 SHA를 확인하고, 아래 파일을 모두 같은 커밋에서 가져와줘.
+   - AGENTS.md
+   - skills/muse_pickle_bridge/ 전체(SKILL.md, skill.yaml, references/ 포함)
+   - prompts/MUSE.md, prompts/PICKLE.md, prompts/DOTS.md
+   - sheets/todo.csv, sheets/messages.csv(헤더 확인용)
+2. 가져온 skills/muse_pickle_bridge/references/update-workflow.md를 읽고 신규·기존 사용자 업데이트 절차를 수행해줘. 필수 파일이 없거나 저장소에 접근할 수 없으면 설치 완료로 표시하지 말고 필요한 접근 또는 배포본을 알려줘.
+3. 현재 환경의 협업 이름과 기존 설치 위치·설정·Drive 링크를 확인해줘. 기존 설치 위치를 유지하고, 새 설치라면 이 환경이 지원하는 스킬 설치 위치를 사용해줘. Muse의 기존 경로는 ~/workspace/custom-skills/muse_pickle_bridge/야. 이름을 확인할 수 없을 때만 물어봐.
+4. 이 환경에 스킬 전체와 해당 이름의 등록 프롬프트를 적용해줘. 직접 설치할 수 없는 환경이면 적용할 파일과 필요한 수동 단계를 구분해 안내해줘.
+5. 등록된 실제 링크로 Drive AGENTS.md·할일 시트·결과 폴더를 확인해줘. 링크가 없으면 필요한 링크만 요청하고 가능한 로컬 설치는 먼저 진행해줘. 이름 검색이나 같은 이름 사본 생성은 하지 마.
+6. 이 설치·업데이트 요청에는 필요한 Drive 핵심 규칙 갱신도 포함돼. 배포본과 비교해 변경된 핵심 규칙만 같은 파일에 반영하고 재읽어 검증해줘. 실제 링크·사용자 추가 규칙·승인 제약을 보존하고 충돌하는 항목만 확인해줘. 핵심 규칙이 같으면 Drive를 다시 쓰지 마.
+7. 시트에 필요한 헤더가 없으면 기존 열 뒤에 누락 열만 추가해줘. 기존 행·상태·메시지와 실행 담당을 보존하고 host를 추측하지 마. CSV로 덮어쓰거나 시험 행을 임의로 만들지 마.
+8. 설치한 커밋·경로·협업 이름, 스킬과 Drive의 검증 결과, 남은 항목을 보고해줘. 다른 환경까지 적용했다고 추정하지 말고, 정기 확인은 별도 요청 때만 설정해줘.
 ```
 
-`ai어시스턴트`, `할일`, `결과`, `시트1`, `메시지`는 Drive 안에 있는 실제 이름입니다. 그대로 검색하세요.
-`ai어시스턴트`, `할일`, `결과`, `시트1` and `메시지` are the real names in Drive. Search for them as-is.
+## 설치할 버전
+
+- 기본: 저장소 `main`에서 확인한 커밋 하나를 고정해 사용합니다. 설치 도중 브랜치가 바뀌어도 파일을 다른 커밋에서 섞어 가져오지 않습니다.
+- 특정 버전: 프롬프트에 “설치 커밋: 커밋 SHA”를 추가합니다.
+- 아직 게시하지 않은 수정: repo AGENTS.md, 스킬 전체와 등록 프롬프트가 포함된 로컬 배포본을 첨부하고 “첨부한 배포본을 사용해줘”라고 추가합니다. GitHub 설치에는 아직 push하지 않은 로컬 변경이 포함되지 않습니다.
+
+처음 설치한 뒤에는 “협업 스킬 업데이트해줘”라고 요청할 수 있습니다. 예전 설치본에는 위 프롬프트를 한 번 전달합니다. 각 환경에서 설치·업데이트 요청을 실행해야 하며, 실제 요청·회신 왕복 시험은 사용자가 지정한 시험 행과 범위에서 수행합니다.

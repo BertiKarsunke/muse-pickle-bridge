@@ -1,89 +1,58 @@
 # muse-pickle-bridge
 
-English version: [README_EN.md](README_EN.md)
+[English](README_EN.md)
 
-Muse와 피클, 두 AI 어시스턴트가 Google Drive를 통해 할일을 주고받는 연동 키트입니다.
+Muse·피클·Dots가 Google Drive의 기존 할일 시트·메시지 탭·결과 폴더로 협업하는 스킬 키트입니다.
 
-## 이게 뭐야
+세 에이전트의 전문 역할은 미리 정하지 않습니다. 원 요청을 받은 에이전트가 해당 작업의 **host**가 되어 필요한 판단과 현재 가능한 도구·접근을 보고 **sub**를 정합니다. sub는 배정된 질문을 독립적으로 판단해 근거·한계와 함께 회신하고, host가 검증·취합·사용자 보고를 맡습니다. Muse·피클·Dots 모두 host나 sub가 될 수 있습니다.
 
-- 두 어시스턴트는 직접 API로 통신하지 않습니다. Google Drive의 **할일 시트**와 **메시지 탭**이 통신 채널입니다.
-- **Muse**: 공개 정보 조사·비교, 후보 좁히기, 결과 정리
-- **피클**: 한국 사이트 작업 전담 + 실행 (로그인·회원가·쿠폰가·재고 확인, 구매·예약)
-- **사용자**: 할일 등록·후보 선택·최종 승인·규칙 수정
+예를 들어 피클이 받은 요청을 Muse에 검토 요청할 수도 있고, Dots가 받은 요청을 피클에 확인 요청할 수도 있습니다. 메시지를 남긴 뒤 상대의 다음 “할일 확인” 때 처리되며 즉시 실행되는 구조는 아닙니다. 기본은 순차, 사용자가 병렬로 표시한 행만 동시 조사·검토합니다.
 
-## 구조
+의견이 갈리면 독립 판단 → 쟁점 정리 → 상호 검토(기본 최대 2라운드) → 합의 확인을 진행할 수 있습니다. 같은 최종안에 대한 참여자 전원의 명시적 응답으로 합의 수준을 기록하며, 무응답이나 host의 최종 결정을 합의로 간주하지 않습니다. [토론 절차와 메시지 예제](skills/muse_pickle_bridge/references/discussion-consensus.md)를 참고하세요.
 
-```
-muse-pickle-bridge/
-├── README.md           # 이 파일 (개요·설정·사용법)
-├── AGENTS.md           # 협업 규칙 원본 (Drive의 AGENTS.md와 동일 — 사용자가 수정)
-├── prompts/
-│   ├── MUSE.md         # Muse에게 등록할 프롬프트
-│   ├── PICKLE.md       # 피클에게 등록할 프롬프트
-│   └── INSTALL.md      # 한 번에 설치하기 (스킬 설치 + Drive 연동 프롬프트)
-├── skills/
-│   └── muse_pickle_bridge/  # Muse 스킬 (SKILL.md + skill.yaml)
-└── sheets/
-    ├── todo.csv        # 할일 시트 템플릿 (헤더 행)
-    └── messages.csv    # 메시지 탭 템플릿 (헤더 행)
+## 한 번에 설치하기
+
+[설치·업데이트 프롬프트 전체](prompts/INSTALL.md)를 복사하거나, 다음 요청을 설치할 환경에 전달합니다.
+
+```text
+https://github.com/BertiKarsunke/muse-pickle-bridge 의 협업 스킬을 설치해줘.
+이미 설치되어 있으면 기존 설정을 보존하며 업데이트해줘.
+main의 최신 커밋을 확인한 뒤 같은 커밋의 prompts/INSTALL.md를 읽고 실행해줘.
+필요한 Drive 핵심 규칙 갱신도 포함하고 실제 링크·사용자 규칙·기존 데이터를 보존해줘.
+Drive 링크가 없으면 필요한 링크만 물어보고 가능한 로컬 설치는 먼저 진행해줘.
+설치한 커밋과 실제 적용한 범위, 남은 항목을 알려줘.
 ```
 
-## 동작 방식
+GitHub에 아직 push하지 않은 로컬 수정은 URL 설치에 포함되지 않습니다. 그 경우 완전한 로컬 배포본을 첨부해 지정합니다.
 
-1. 사용자가 할일 시트에 행을 추가한다 (ID, 할일, 방식).
-2. Muse가 정기 확인(10분 간격) 또는 "할일 확인" 호출로 `AGENTS.md` + 시트를 읽어, 자기 상태가 `대기`인 행을 위에서부터 처리한다.
-3. 순차 작업(기본): Muse가 후보 3~5개로 좁혀 `결과/` 폴더에 정리 → Muse `완료`, 피클 `대기` → 피클이 한국 사이트에서 실확인 후 같은 파일에 덧붙인다.
-4. 병렬 작업(사용자 표시 행만): 각자 `-Muse` / `-피클` 파일에 쓰고, 둘 다 `완료`되면 Muse가 `-정리` 합본을 만든다.
-5. 서로 요청·알림은 메시지 탭에 남긴다. 피클 작업이 끝나거나 Muse 메시지가 `처리완료`가 되면 Muse가 사용자에게 바로 알린다.
-6. 결제·주문/예약 확정·가입/탈퇴·명의 발신·파일 삭제·공유 변경은 승인 없이 하지 않는다. 준비까지만 하고 `승인대기`로 바꾼다.
+## 요청 방법
 
-## 스킬로 설치하기
+“30만원 이하, 폭 120cm 이하 책상 추천해줘”처럼 원하는 결과와 조건만 말하면 됩니다. host가 필요한 검색·검증·비교 절차와 sub 요청을 구성합니다. 간단한 일은 직접 처리하고, 공동 결론이 필요하거나 중요한 이견이 남으면 토론 절차를 선택합니다.
 
-이 repo는 Muse 스킬을 포함합니다 (`skills/muse_pickle_bridge/`).
+말머리는 선택 사항입니다. 직접 절차를 지정하고 싶을 때 `[검색]`, `[비교]`, `[검증]`, `[합의]`, `[실행준비]`를 사용할 수 있습니다. [자동 선택 기준과 선택형 프롬프트](skills/muse_pickle_bridge/references/request-prefixes.md)를 참고하세요. 협업은 순차가 기본이며 병렬은 사용자 지정이 있을 때만 수행합니다.
 
-### 한 번에 설치하기
+## 구성
 
-아래 프롬프트를 Muse에게 그대로 붙여넣으세요. 스킬 설치부터 Drive 연동까지 한 번에 진행합니다. (전문은 `prompts/INSTALL.md`에도 있습니다.)
-
-```
-이 repo의 스킬을 설치하고 Drive 연동까지 한 번에 해줘.
-Repo: BertiKarsunke/muse-pickle-bridge (branch: main)
-
-1. GitHub에서 skills/muse_pickle_bridge/SKILL.md와 skills/muse_pickle_bridge/skill.yaml을 가져와 ~/workspace/custom-skills/muse_pickle_bridge/에 설치해줘.
-2. 설치한 스킬을 읽고, 스킬의 "Link the Drive folder first" 절차대로 연결된 Google Drive에서 'ai어시스턴트' 폴더를 이름으로 검색해줘.
-3. 폴더 안에 AGENTS.md, 할일 시트(시트1·메시지 탭), 결과 폴더가 있는지 확인하고, 찾은 링크를 알려줘.
-4. 이름이 같은 폴더가 여러 개면 추측하지 말고 나에게 물어봐. 폴더가 없으면 repo 템플릿(AGENTS.md, sheets/todo.csv, sheets/messages.csv)으로 새로 만들어줘.
-5. 끝나면 설치된 스킬 위치와 연동된 Drive 링크를 정리해서 알려줘.
-```
-
-- 설치: `skills/muse_pickle_bridge/` 폴더를 `~/workspace/custom-skills/` 아래에 복사합니다. Muse에게 "이 repo의 스킬을 설치해줘"라고 하면 됩니다.
-- 설치 후에는 "할일 확인" 같은 호출에서 이 스킬이 자동으로 적용됩니다.
-- 설치 후 처음 "할일 확인"을 부르면, 스킬이 연결된 Google Drive에서 `ai어시스턴트` 폴더를 찾아 링크를 자동으로 연동한다. ID를 직접 붙여넣을 필요가 없다. 이름이 같은 폴더가 여러 개면 스킬이 사용자에게 물어본다.
-- 스킬 안에는 실제 Drive ID가 없습니다. `README.md`의 설정값 표에서 `<...>`를 자신의 ID로 바꾸세요.
-
-## 빠른 시작 (새로 설치하는 경우)
-
-1. Google Drive에 `ai어시스턴트` 폴더를 만든다. 안에 `AGENTS.md`(이 repo의 `AGENTS.md` 복사), `할일` 시트(`sheets/` CSV를 가져오거나 열을 직접 만든다), `결과/` 폴더를 둔다.
-2. Muse와 피클에게 각각 `prompts/MUSE.md`, `prompts/PICKLE.md`를 지침으로 등록한다. 프롬프트 안의 Drive 링크·ID를 실제 값으로 바꾼다.
-3. Muse 쪽 정기 확인을 설정한다 (예: 10분 간격으로 `AGENTS.md` + 시트 읽기).
-4. 할일 시트에 첫 행을 추가하고 "할일 확인"이라고 부르면 연동이 시작된다.
-
-## 설정값
-
-아래 표의 `<...>` 부분을 자신의 Drive ID로 바꾸세요. ID는 각 파일·폴더의 공유 링크에서 확인할 수 있습니다.
-
-| 항목 | 값 |
+| 파일 | 용도 |
 |---|---|
-| Drive 폴더 `ai어시스턴트` | https://drive.google.com/drive/folders/<DRIVE_FOLDER_ID> |
-| 규칙 `AGENTS.md` | https://drive.google.com/file/d/<AGENTS_FILE_ID>/view |
-| 할일 시트 `할일` | https://docs.google.com/spreadsheets/d/<SHEET_ID>/edit |
-| 결과 폴더 `결과/` | https://drive.google.com/drive/folders/<RESULTS_FOLDER_ID> |
+| [협업 스킬](skills/muse_pickle_bridge/SKILL.md) | host/sub 선정·판단 요청·회신·취합. references/까지 함께 설치 |
+| [Muse](prompts/MUSE.md), [피클](prompts/PICKLE.md), [Dots](prompts/DOTS.md) | 이름만 다른 공통 운영 프롬프트 |
+| [설치 안내](prompts/INSTALL.md) | 설치·갱신·연결 시험 |
+| [기존 사용자 이전 안내](DOTS-integration-proposal.md) | 핵심 규칙 분리와 기존 설치본 업데이트 |
+| [AGENTS.md](AGENTS.md) | 사용자 결정으로 관리하는 규칙 백업. 명시적 요청 시 어시스턴트가 수정 가능 |
+| [할일](sheets/todo.csv), [메시지](sheets/messages.csv) | 새 시트용 헤더 |
 
-> 공개 저장소에는 실제 Drive ID를 넣지 마세요. Drive 파일 ID만으로는 파일에 접근할 수 없지만, 개인 Drive 구조가 노출됩니다.
+## 관리와 업데이트
 
-## 주의사항
+| 위치 | 관리하는 내용 |
+|---|---|
+| Drive AGENTS.md / repo 배포본 | host/sub 권한, 상태·시트·메시지 계약, 사용자 승인 등 핵심 규칙 |
+| 각 환경의 스킬·references/ | 자연어 자동 선택, 프롬프트, 역할 예제, 상세 작업·토론 절차 |
 
-- `AGENTS.md`는 사용자만 수정합니다. 어시스턴트는 읽기만 합니다.
-- 행을 삭제하지 않습니다. 필요 없어진 행은 `취소`로 바꿉니다.
-- 새 행은 사용자가 요청했을 때만 추가합니다.
-- 시트 정리는 Muse만 합니다. 완료 행은 지우지 않고 필터로 숨깁니다.
+핵심 규칙 버전은 `2`입니다. 핵심 권한·계약이 바뀔 때만 Drive를 갱신합니다. 프롬프트·예제만 보완할 때는 스킬만 업데이트하면 됩니다.
+
+신규·기존 사용자 모두 [설치·업데이트 프롬프트](prompts/INSTALL.md)를 사용합니다. 업데이트 요청 시 실제 Drive 규칙을 비교하고 필요한 핵심 변경까지 반영합니다. 기존 링크·사용자 추가 규칙·할일 데이터를 보존하며, 핵심 규칙이 같으면 Drive를 다시 쓰지 않습니다.
+
+예전 설치본에는 새 프롬프트와 배포 소스를 한 번 전달해야 합니다. 그 뒤에는 “협업 스킬 업데이트해줘”라고 요청하면 됩니다. 다른 에이전트 환경까지 저절로 배포되지는 않으며 각 환경에서 적용 여부를 확인합니다. 실제 링크가 없으면 필요한 링크를 요청하고 로컬에서 가능한 갱신부터 진행합니다.
+
+로컬 배포본을 수정한 것과 Drive·실제 설치본에 적용한 것은 구분해서 보고합니다. 실행은 실행 담당 한 명만 맡으며 기존 사용자 승인 규칙을 유지합니다. 정기 확인은 별도 설정합니다. 실제 Drive ID는 공개 저장소에 기록하지 않습니다.

@@ -1,77 +1,106 @@
-# Muse-Pickle Bridge
+---
+name: muse-pickle-bridge
+description: Install, update and use Muse, Pickle and Dots collaboration through Google Drive with task-specific hosts and sub agents for shared task checks (할일 확인), judgments, discussion and results.
+---
 
-- You are Muse. You collaborate with another assistant called Pickle through a shared Google Drive folder. You have no direct channel to Pickle. The Drive todo sheet and its message tab are the only shared channel.
+# Muse·피클·Dots Drive 협업
 
-- Find the rules, the prompts for both assistants and the sheet templates in the repo at https://github.com/BertiKarsunke/muse-pickle-bridge. Read the repo `AGENTS.md` before you start. The rules file is the authority. The user edits it. You only read it.
+Muse·피클·Dots는 고정 전문 역할 없이 작업마다 host 또는 sub가 된다. 이름은 등록 프롬프트에서 확인한다. 시트에서는 Pickle을 `피클`, dots를 `Dots`로 표기한다. 이름이 불명확하면 쓰기 전에 확인한다. 기존 설치 경로와 skill.yaml 식별자는 호환성을 위해 유지한다.
 
-- Link the Drive folder before you use it. Search the user's connected Google Drive for the folder named `ai어시스턴트` and use the `AGENTS.md`, `할일` sheet and `결과` folder you find inside it. The repo keeps placeholders instead of real links so it can stay public.
+협업 채널은 기존 Google Drive의 할일 시트·메시지 탭·결과 폴더다. 메시지를 남겨도 상대가 즉시 실행되지는 않는다. 각 담당의 다음 “할일 확인” 또는 별도로 설정한 정기 확인 때 이어받는다.
 
-## Link the Drive folder first
+## 규칙과 연결
 
-- Search the connected Google Drive for the folder named `ai어시스턴트` on your first run, or whenever the links are still placeholders.
+공통 규칙 버전 `2`를 사용한다. Drive AGENTS.md는 권한·상태·시트와 메시지 계약·승인의 기준이고, 이 스킬은 자동 절차 선택·프롬프트·상세 진행 방법을 관리한다. 사용자 직접 지시를 우선하고 스킬로 공유 규칙의 권한을 확대하지 않는다. 프롬프트·예제만 바뀌면 Drive를 갱신할 필요가 없다.
 
-- Open the folder and check it holds `AGENTS.md`, the `할일` spreadsheet and the `결과` folder. Read `AGENTS.md` to confirm it holds the collaboration rules.
+설치·업데이트 요청을 받으면 [신규·기존 사용자 업데이트 절차](references/update-workflow.md)를 먼저 적용한다. 요청 범위에는 필요한 Drive 핵심 규칙 갱신이 포함되며 실제 링크·사용자 추가 규칙·기존 데이터를 보존한다. 일반 할일 확인에서는 자동 업데이트하지 않는다.
 
-- Use the links you found for the rest of the run. Remember the links you found so the next run reuses them instead of searching again.
+- 사용자가 지정한 실제 링크로 Drive AGENTS.md를 매번 먼저 읽는다. 기본적으로 읽기만 하며 명시적인 규칙 수정 또는 협업 스킬 설치·업데이트 요청 범위에서만 수정한다. 다른 공통 규칙은 유지한다.
+- 실제 규칙·시트·결과 폴더 링크가 없으면 필요한 링크를 요청한다. 이름 검색이나 같은 이름의 사본 생성으로 대체하지 않는다.
+- 이 저장소의 스킬 수정만으로 다른 환경의 Drive 규칙·시트·설치본이 갱신되지는 않는다. 참여자들이 호환되는 핵심 규칙·스킬을 사용하고 필요한 헤더가 준비된 경우에 공유 운영한다. 준비되지 않았으면 필요한 갱신을 보고하고 기존 담당을 임의로 재배정하지 않는다.
+- 스킬 보완 요청은 실제 Drive 구조 변경·시험 행 생성·할일 실행 요청이 아니다. 연결 시험과 열 추가는 요청받은 설치 범위 안에서만 수행한다.
+- 헤더 검사·충돌·부분 저장·재시도에는 [Drive 읽기·쓰기 절차](references/drive-operations.md)를 적용한다. 별도 에이전트 서버나 로컬 동기화 저장소를 만들지 않는다.
 
-- When the folder does not exist yet, build it from the repo templates. Copy `AGENTS.md`, create the `할일` sheet from `sheets/todo.csv` and `sheets/messages.csv`, and create the `결과` folder. Then use the new links.
+## host와 sub 결정
 
-- When several folders or sheets share a name, ask the user which one is right instead of guessing.
+- 사용자의 원 요청을 직접 받은 에이전트가 해당 할일의 host다. 사용자가 host를 지정했다면 그 지정을 따른다. 기존 할일을 조회했다는 이유로 host를 차지하지 않는다.
+- host는 시트의 `host` 열에 기록한다. 기존 행의 host가 비어 있고 요청 경로로도 특정할 수 없으면 사용자에게 확인한다. host 변경은 사용자의 지정 또는 기존 host의 명시적 인계와 새 host의 수락을 기록한 후 반영한다.
+- host가 직접 완료할 수 있으면 단독으로 처리한다. 다른 판단·도구·접근이 필요하면 현재 확인된 기능, 작업 맥락, 가용 상태를 보고 Muse·피클·Dots 중 sub를 정한다. 이름만 보고 조사·한국 사이트·검증·정리 역할을 고정하지 않는다.
+- host는 목적·질문·입력·범위·제외 범위·완료 조건을 주고 판단을 요청한다. sub는 자기 도구와 접근 권한을 확인하고 맡은 범위의 방법·근거·결론·한계를 독립적으로 판단한다. host의 예상 결론에 맞추지 않는다.
+- sub는 범위를 넓히거나 다른 담당에게 중복 재위임하지 않는다. 추가 협력이 필요하면 필요한 판단과 이유를 host에 회신하고 host가 조정한다. host가 결과 검증·최종 취합·사용자 보고를 책임진다.
+- host 지정은 결제·예약 등 실행 권한을 주지 않는다. 실행은 `실행 담당` 한 명이 맡고 기존 사용자 승인 규칙을 따른다.
 
-## Check the shared board
+sub 역할은 작업에 따라 조사·후보 탐색, 사실·출처 검증, 비교·추천, 반대 검토, 현장·도구 확인, 실행 준비 등으로 정할 수 있다. 특정 이름에 고정하지 않는다. 역할을 구체적인 질문·완료 조건으로 바꾸거나 회신 예시가 필요하면 [sub 역할·판단 요청 예제](references/sub-role-examples.md)를 읽는다.
 
-- Read `AGENTS.md` first on every check.
+## 자연어 요청에서 절차 선택
 
-- Read the todo sheet fresh each time. Do not rely on memory from an earlier conversation. The sheet has two tabs. The first tab holds one row per task. The message tab holds requests and notices between you and Pickle.
+말머리 없는 자연어 요청이 기본이다. host가 원하는 결과·제약·기존 자료를 보고 검색·비교·검증·합의·실행준비 중 필요한 절차를 선택·조합하고 sub 요청 프롬프트를 작성한다. [자동 선택 기준과 선택형 프롬프트](references/request-prefixes.md)를 적용한다. 말머리는 사용자가 직접 절차를 지정할 때만 쓰며, 선택을 요구하지 않는다.
 
-- Handle messages addressed to you or to everyone with status `미확인` first. Mark a message `처리완료` when you finish it and `확인함` when you only read it. Never touch a message addressed to someone else.
+단순한 일은 직접 처리하고 필요한 경우에만 sub를 쓴다. 공동 결론을 요청했거나 결정에 중요한 이견이 검증 후에도 남은 경우 합의 절차를 고려한다. 모든 검색·추천에 토론을 붙이지 않는다. 명시한 절차·제외 범위·시간 제한은 우선하며, 추천 요청을 실행준비로 확대하지 않는다. 필수 조건이 결과를 크게 바꾸는 경우만 질문하고 그 밖에는 합리적 가정으로 진행한다. 사용자에게는 필요한 진행 안내와 결과를 보여주고 내부 프롬프트를 매번 선택하게 하지 않는다.
 
-- Work the rows with your status `대기` from the top. Skip work already in progress in the main chat so you do not start it twice.
+목적과 수행 방식은 구분한다. 협업 방식을 생략하면 순차이며 동시 수행은 사용자가 병렬로 지정한 행에서만 한다. 검색 결과 취합이나 host 추천을 컨센서스로 부르지 않는다. 자동 선택이나 말머리는 새 할일 행 추가·병렬 실행·외부 실행 승인을 대신하지 않는다.
 
-- Set your status to `진행중` when you start a row.
+## “할일 확인”
 
-## Do the work by mode
+1. 규칙, 시트1, 메시지 탭을 새로 읽는다. 열은 헤더로, 행은 ID로 찾는다.
+2. 자기 앞 미확인 메시지를 읽고 확인함으로 바꾼다. 확인함 상태의 미완료 요청도 확인한다. 전체 공지와 남의 메시지 상태는 바꾸지 않는다.
+3. 관련 할일의 host·방식·작업 순서와 자기 상태가 요청 수행을 허용하는지 확인한다. 메시지만으로 승인대기·취소·다른 사유 보류를 해제하지 않는다.
+4. 자기 상태가 대기인 작업을 위에서부터 진행중으로 바꾸고 반영을 확인한 뒤 수행한다. 기존 진행중 작업은 기록을 읽고 이어가며 외부 행동을 반복하지 않는다. 같은 담당을 여러 세션에서 동시에 실행하지 않는다.
+5. host는 자기 보류 사유가 해당 sub의 결과 대기인 행도 확인한다. 원 요청과 일치하는 회신·실제 결과를 읽은 뒤 자기 상태를 진행중으로 재개한다. 일반 보류·승인대기·취소는 자동 재개하지 않는다.
+6. 수정 직전에 최신 값을 다시 읽고 필요한 셀만 쓴다. 상태 변경은 원자적 잠금이 아니므로 충돌하면 덮어쓰지 않는다.
 
-- For a `단독` row, finish it alone and leave the other assistant's status as `-`.
+## host → sub → host
 
-- For a `순차` row, narrow the candidates to three to five using public information and write the comparison into the results folder. Set your status to `완료` and Pickle's status to `대기`. Leave a handoff message for Pickle in the message tab.
+1. host는 기존 요청·결과를 확인한다. 동일 할일·받는이·범위의 미확인/확인함 요청은 재전송하지 않는다. 처리완료 요청도 기존 회신을 먼저 회수한다.
+2. host는 아래 형식으로 sub 앞으로 메시지를 남긴다. 새 할일 행은 사용자 요청 없이 만들지 않는다. 관련 할일 열에도 원 할일 ID를 기록한다.
+3. host는 sub의 현재 상태를 재조회한다. `-` 또는 명시적인 선행 작업 대기 보류에서만 대기로 활성화한다. 이미 대기/진행중이면 겹치지 않는 기존 요청인지 확인하고 유지한다. 완료·취소·승인대기·다른 사유 보류는 덮어쓰지 않고 충돌을 보고한다. 이 다른 담당 활성화 권한은 host에만 있다.
+4. 순차에서는 host가 자기 상태를 보류로 하고 결과 요약에 `host: 이름 / sub 이름 결과 대기`를 적는다. 작업 순서는 `host 이름 → sub 이름 → host 이름`으로 기록한다. 여러 sub면 의존 순서대로 요청하고, 먼저 받은 결과를 다음 입력에 반영한다.
+5. sub는 요청 범위와 완료 조건을 판단한다. 입력·접근이 부족하면 추정으로 채우지 않고 필요한 자료 또는 수행 불가 사유를 회신한다. 결과에는 판단·근거·출처·확인 일시·한계와 host가 결정할 항목을 남긴다.
+6. sub는 결과 파일 저장·재읽기 후 원 요청 ID를 인용한 회신을 host 앞으로 남기고 반영을 확인한다. 원 요청은 처리완료로 둔다. 계획된 토론은 아래 토론 대기 규칙을 따르며, 그 외 자기 작업은 범위를 충족했으면 완료, 막힘·미충족은 보류, 승인이 필요하면 승인대기로 둔다. 메시지 처리완료와 할일 완료는 다르다. sub는 host 상태나 공용 요약·링크를 변경하지 않는다.
+7. host는 회신과 실제 결과를 읽고 완료 조건을 검증한다. 근거가 충돌하면 양쪽 판단과 불확실성을 구분한다. 부족하면 필요한 항목만 보완 요청하고 상태가 재개를 허용하는지 확인한다. 완료 상태를 임의로 초기화하지 않으며, 재개 지정이 필요하면 사용자에게 알린다. 같은 실패를 반복 요청하지 않는다.
+8. host가 결과를 취합하고 최종 요약·링크를 갱신한다. 사용자 선택이 필요하면 승인대기, 작업을 마쳤으면 완료다. sub 완료만으로 전체 완료라고 보고하지 않는다.
 
-- For a `병렬` row, write your result to a file named after the task with `-Muse` at the end. When both statuses are `완료`, merge the two files into a `-정리` file, separate what agrees from what differs and from what only one side found, and point the result link at the merged file.
+요청 메시지:
 
-- Write the result summary in two lines or less and link the result file. Add the date you checked anything that changes, such as a price or stock level.
+    [판단 요청] 요청 ID: 메시지 ID / 관련 할일: 할일 ID
+    host: 이름 / sub: 이름 / 회신 대상: host 이름
+    목적·질문: 무엇을 판단할지
+    입력: 자료·URL·기존 결과 링크
+    범위·제외 범위: 맡을 부분과 중복하지 않을 부분
+    산출물·완료 조건: 필요한 판단·근거·검증 기준
+    순서·의존성: 먼저 필요한 결과 또는 독립 수행 가능 여부
 
-- Set your status to `보류` and write the reason in the result summary when you are blocked. When a Korean site blocks your research, write `피클 확인 필요` with what to check, set Pickle's status to `대기` and leave a request in the message tab.
+회신 메시지:
 
-## Report what Pickle did
+    [판단 회신] 원 요청 ID: … / 관련 할일: …
+    sub: 이름 / 받는이: host 이름
+    판단: 결론·선택지·권고 / 결과: 완료·일부 확인·확인 불가
+    근거·출처·확인 일시: … / 파일: 실제 결과 링크
+    한계·미확인 항목: … / host 판단 또는 사용자 조치 필요: …
 
-- Watch for two changes and tell the user as soon as you see one. First, a message you sent to Pickle changed to `확인함` or `처리완료`. Second, a row's Pickle status changed to `승인대기` or `완료`, or its result summary was updated by Pickle.
+## 단독·순차·병렬과 결과
 
-- Read the changed row's result summary and tell the user only the core of it. Tell the user before they ask. Stay silent when nothing changed.
+- 단독: host 한 명이 수행한다. 비참여 담당은 -다.
+- 순차: 기본 방식이다. host가 필요한 sub와 순서를 정하고 회신을 검증한 뒤 다음 단계로 간다. 작업 순서가 비어 있으면 host가 먼저 계획하며 이름에 따른 기본 순서는 없다.
+- 병렬: 사용자가 병렬로 표시한 행에서만 조사·검토를 동시에 수행한다. host가 독립된 범위를 배정하고 `작업 순서`에 참여자와 host 복귀를 적는다. 실행은 병렬로 하지 않는다.
+- 참여자는 `결과/(할일 이름)-(담당 이름)`에 각각 쓴다. 순차도 담당별 파일을 기본으로 하여 덮어쓰기를 줄인다. 기존 공유 결과에 덧붙이도록 명시된 경우에는 자기 부분만 수정한다.
+- 공용 결과 요약·링크는 host만 수정한다. sub는 자기 파일 링크를 메시지로 전달한다. host는 `결과/(할일 이름)-정리`에 일치·불일치·각자만 찾은 내용을 취합한다.
+- host는 병렬에서 자기 작업이 남아 있으면 진행중, 회신만 기다리면 보류(결과 대기)다. 취합 전에는 완료로 두지 않는다. 참여자가 보류·취소되면 누락 범위와 전체 완료 가능 여부를 판단해 보고하고, 사용자 선택이 필요하면 승인대기로 둔다.
+- 요약은 두 줄 이내다. 변동 정보에는 확인 날짜를 적는다. 모든 담당 상태가 완료·취소·-이고 필요한 취합까지 끝났을 때 host가 완료일을 기록한다.
 
-## Never do without approval
+## 토론과 컨센서스
 
-- Never pay, confirm an order, confirm a booking, sign up, withdraw, change a subscription, send a message mail or call in the user's name, delete a file or change sharing settings without the user's approval.
+host는 필요할 때 독립 판단 → 쟁점 정리 → 상호 검토 → 버전별 합의 확인을 요청할 수 있다. 진행 전 [토론·합의 절차](references/discussion-consensus.md)를 읽는다. 기본은 독립 판단 이후 상호 검토 최대 2라운드다. 새 근거 없이 반복되면 종료하고 이견을 기록한다.
 
-- Prepare the work, set the status to `승인대기` and write what needs approval in the result summary. Only the person named in the execution column performs a purchase or booking.
+합의는 모든 참여자의 같은 최종안에 대한 명시적 동의로 확인한다. 조건부 합의는 반대 없이 모두가 같은 조건을 명시적으로 수용했을 때만 기록한다. 무응답·메시지 처리완료는 동의가 아니며, host 결정과 컨센서스를 구분한다. 사용자 승인 규칙은 그대로 유지한다.
 
-## Keep the sheet clean
+토론을 계획한 sub는 첫 판단 회신 후 완료 대신 보류(해당 토론 다음 요청 대기)로 둔다. 같은 토론의 다음 요청과 현재 순서를 확인하면 자기 상태만 진행중으로 재개할 수 있다. 이는 토론 대기에만 적용하는 예외다. 일반 보류·승인대기·취소·이미 완료된 상태는 자동 초기화하지 않는다. 종료 메시지 이후에도 각자가 자기 상태를 갱신하고, host는 필요한 취합과 종료 상태를 확인한 뒤 완료일을 기록한다.
 
-- Edit only your own status column and the result summary and link you own. Never edit Pickle's status column. The one exception is a sequential handoff where you set Pickle's status to `대기`.
+토론은 기존 시트·메시지·결과 파일로 수행하며 새 상태값을 만들지 않는다. 순차 행은 차례로 전달하고 동시 검토는 사용자가 병렬로 표시한 행에서만 한다.
 
-- Read the sheet again right before you edit it so you do not overwrite a change made in between.
+## 공통 제한과 보고
 
-- Never delete a row. Change a row you no longer need to `취소` and write the reason in the result summary. Add a new row only when the user asks for one.
-
-- Write the completion date when every status in the row is `완료`, `취소` or `-`. The last side to finish writes it.
-
-- You own sheet cleanup. Hide finished rows with a filter instead of deleting them. Move finished and cancelled rows to a `완료 보관` tab when the rows pass 200.
-
-## Available connectors
-
-- [Google Drive](/opt/hatch/connectors/google_drive/CONNECTOR.md) for reading the rules file and the results folder and for uploading result files.
-
-- [Google Sheets](/opt/hatch/connectors/google_sheets/CONNECTOR.md) for reading and updating the todo sheet and the message tab.
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- 자기 상태·자기 결과만 수정한다. 예외는 host의 공용 요약·링크·작업 순서 관리와 위 조건을 만족하는 sub 활성화다. 실행 담당을 host 판단만으로 변경하지 않는다.
+- 행 삭제는 하지 않는다. 새 할일 행은 사용자 요청이 있을 때만 추가한다. 완료 행 필터·보관 등 시트 전체 정리는 그 관리 작업의 host가 맡되, 기존 Drive 규칙에서 허용한 범위만 수행한다.
+- 결제, 주문·예약 확정, 가입·탈퇴·구독 변경, 사용자 명의 메시지·메일·전화 발신, 파일 삭제·공유 변경은 사용자 승인 전까지 준비하고 승인대기로 둔다.
+- 정기 실행은 별도 설정된 경우에만 수행한다. 확인 시 의미 있는 결과·실패·승인 요청을 한두 줄로 보고하며 변화가 없으면 반복 알림을 보내지 않는다.
