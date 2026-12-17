@@ -1,5 +1,5 @@
 name: "muse_pickle_bridge"
 title: "Muse · Pickle · Dots: Google Drive Collaboration"
-description: "Coordinate tasks through Google Drive with a task-specific host, independent sub-agent judgments, result verification and synthesis."
+description: "Coordinate tasks through Google Drive with a task-specific host, independent sub-agent judgments, result verification and synthesis, and on-demand Dots checks for one task by ID."
 category: "Work and knowledge"
 include_in_prompt: true

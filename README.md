@@ -31,12 +31,23 @@ GitHub에 아직 push하지 않은 로컬 수정은 URL 설치에 포함되지 �
 
 말머리는 선택 사항입니다. 직접 절차를 지정하고 싶을 때 `[검색]`, `[비교]`, `[검증]`, `[합의]`, `[실행준비]`를 사용할 수 있습니다. [자동 선택 기준과 선택형 프롬프트](skills/muse_pickle_bridge/references/request-prefixes.md)를 참고하세요. 협업은 순차가 기본이며 병렬은 사용자 지정이 있을 때만 수행합니다.
 
+## 30분 정기 확인을 기다리지 않고 Dots 확인하기
+
+Dots에 최신 스킬과 등록 프롬프트를 적용한 뒤 **본인의 Dots 1:1 채팅**에서 보냅니다. `42`는 할일 시트의 실제 ID로 바꿉니다.
+
+| 명령 | 동작 |
+|---|---|
+| `할일 확인 42` | 다음 정기 확인을 기다리지 않고 이 ID만 확인합니다. Dots 차례이면 기존 권한 안에서 진행합니다. |
+| `할일 상태 42` | 해당 ID의 현재 상태와 막힌 이유만 읽습니다. 시트와 작업은 건드리지 않습니다. |
+
+다른 담당은 인수인계를 저장한 뒤 사용자에게 첫 명령을 복사할 수 있게 보여줄 수 있습니다. 시트에 그 명령을 쓰거나 다른 서비스에서 전달하는 것으로 Dots가 깨어나지는 않습니다. 기존 30분 설정은 그대로이며, 직접 호출하지 않은 건은 다음 정기 확인 때 처리합니다. [상세 동작과 테스트](skills/muse_pickle_bridge/references/dots-fast-check.md)
+
 ## 구성
 
 | 파일 | 용도 |
 |---|---|
 | [협업 스킬](skills/muse_pickle_bridge/SKILL.md) | host/sub 선정·판단 요청·회신·취합. references/까지 함께 설치 |
-| [Muse](prompts/MUSE.md), [피클](prompts/PICKLE.md), [Dots](prompts/DOTS.md) | 이름만 다른 공통 운영 프롬프트 |
+| [Muse](prompts/MUSE.md), [피클](prompts/PICKLE.md), [Dots](prompts/DOTS.md) | 공통 운영 프롬프트, Dots에는 단일 할일 바로 확인 포함 |
 | [설치 안내](prompts/INSTALL.md) | 설치·갱신·연결 시험 |
 | [기존 사용자 이전 안내](DOTS-integration-proposal.md) | 핵심 규칙 분리와 기존 설치본 업데이트 |
 | [AGENTS.md](AGENTS.md) | 사용자 결정으로 관리하는 규칙 백업. 명시적 요청 시 어시스턴트가 수정 가능 |

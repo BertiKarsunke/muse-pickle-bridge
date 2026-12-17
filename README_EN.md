@@ -12,6 +12,12 @@ For disagreements, the host can request independent judgments, issue mapping, up
 
 Plain-language requests are the default: the host selects and combines the necessary procedures and writes sub-agent prompts. Simple tasks stay with the host; discussion is used when a shared conclusion is requested or material disagreement remains. Prefixes are optional overrides that separate purpose from execution mode: `[검색]` for research, `[비교]` for comparison, `[검증]` for verification, `[합의]` for consensus and `[실행준비]` for preparation. Specify sequential or parallel separately. See the [copyable prompt examples](skills/muse_pickle_bridge/references/request-prefixes.md).
 
+## Check Dots without waiting for the scheduled run
+
+After updating the Dots skill and registration prompt, send `할일 확인 42` in your own one-to-one Dots chat to check just task `42` now. Use `할일 상태 42` for a read-only status check. Replace `42` with your actual task ID.
+
+This is a direct chat request, not a new scheduler or a Sheets webhook. Writing either command into a sheet does not start Dots; the existing scheduled check is still the fallback. See the [fast-check rules and tests](skills/muse_pickle_bridge/references/dots-fast-check.md).
+
 ## One-shot installation
 
 Copy the [complete installation/update prompt](prompts/INSTALL.md), or ask:
