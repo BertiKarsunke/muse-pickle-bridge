@@ -14,7 +14,7 @@ Plain-language requests are the default: the host selects and combines the neces
 
 ## Check Dots without waiting for the scheduled run
 
-**Other agents, including Muse and Pickle, cannot wake Dots with this feature.** Changing a task or adding a message in Drive only queues it for the next scheduled check (up to about 30 minutes on a 30-minute schedule). An immediate check starts only when the owner sends one of the commands below directly in their own one-to-one Dots chat.
+**Other agents, including Muse and Pickle, cannot wake Dots with this feature.** Changes or messages in Drive do not start Dots; they wait for the next scheduled check on the existing 30-minute schedule. An immediate check starts only when the owner sends one of the commands below directly in their own one-to-one Dots chat.
 
 After updating the Dots skill and registration prompt, send `할일 확인 42` in your own one-to-one Dots chat to check just task `42` now. Use `할일 상태 42` for a read-only status check. Replace `42` with your actual task ID.
 
