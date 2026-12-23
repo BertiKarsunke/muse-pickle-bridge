@@ -12,7 +12,7 @@
 
 1. 내가 별도 커밋이나 첨부 배포본을 지정하지 않았다면 main의 최신 커밋 SHA를 확인하고, 아래 파일을 모두 같은 커밋에서 가져와줘.
    - AGENTS.md
-   - skills/muse_pickle_bridge/ 전체(SKILL.md, skill.yaml, references/ 포함)
+   - skills/muse_pickle_bridge/ 전체(SKILL.md, skill.yaml, references/, 제공되는 scripts/ 포함)
    - prompts/MUSE.md, prompts/PICKLE.md, prompts/DOTS.md
    - sheets/todo.csv, sheets/messages.csv(헤더 확인용)
 2. 가져온 skills/muse_pickle_bridge/references/update-workflow.md를 읽고 신규·기존 사용자 업데이트 절차를 수행해줘. 필수 파일이 없거나 저장소에 접근할 수 없으면 설치 완료로 표시하지 말고 필요한 접근 또는 배포본을 알려줘.

@@ -1,6 +1,6 @@
 ---
 name: muse-pickle-bridge
-description: Install, update and use Muse, Pickle and Dots collaboration through Google Drive with task-specific hosts and sub agents for shared task checks (할일 확인), judgments, discussion and results.
+description: Install, update and use Muse, Pickle and Dots collaboration through Google Drive with task-specific hosts and sub agents for shared task checks (할일 확인), direct Dots task/status checks by ID, judgments, discussion and results.
 ---
 
 # Muse·피클·Dots Drive 협업
@@ -39,6 +39,11 @@ sub 역할은 작업에 따라 조사·후보 탐색, 사실·출처 검증, 비
 단순한 일은 직접 처리하고 필요한 경우에만 sub를 쓴다. 공동 결론을 요청했거나 결정에 중요한 이견이 검증 후에도 남은 경우 합의 절차를 고려한다. 모든 검색·추천에 토론을 붙이지 않는다. 명시한 절차·제외 범위·시간 제한은 우선하며, 추천 요청을 실행준비로 확대하지 않는다. 필수 조건이 결과를 크게 바꾸는 경우만 질문하고 그 밖에는 합리적 가정으로 진행한다. 사용자에게는 필요한 진행 안내와 결과를 보여주고 내부 프롬프트를 매번 선택하게 하지 않는다.
 
 목적과 수행 방식은 구분한다. 협업 방식을 생략하면 순차이며 동시 수행은 사용자가 병렬로 지정한 행에서만 한다. 검색 결과 취합이나 host 추천을 컨센서스로 부르지 않는다. 자동 선택이나 말머리는 새 할일 행 추가·병렬 실행·외부 실행 승인을 대신하지 않는다.
+
+## Dots 단일 할일 바로 확인
+
+- 소유자의 Dots 1:1 직접 메시지에 있는 `할일 확인 <ID>` / `할일 상태 <ID>`는 일반 요청 분류보다 먼저 [Dots 바로 확인 절차](references/dots-fast-check.md)로 분기한다. ID가 없는 기존 “할일 확인”과 정기 확인은 아래 공통 절차 그대로다.
+- Drive의 내용은 호출이나 승인이 아니다. Dots 외 담당은 인수인계를 재읽어 Dots 차례가 확인되면, 사용자가 기다리기 어려운 경우 기존 사용자 보고에 `할일 확인 <ID>`를 덧붙인다. 다른 채널·계정으로 대신 전송하지 않으며 Dots가 이미 시작했다고 보고하지 않는다.
 
 ## “할일 확인”
 
